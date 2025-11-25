@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js for Beginners – 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            background: #0b0a1f;
+            color: #fff;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Beautiful static cyberpunk background */
+        body {
+            background:
+                radial-gradient(circle at 15% 85%, #1a0080 0%, transparent 50%),
+                radial-gradient(circle at 85% 15%, #00d4ff 0%, transparent 50%),
+                #0b0a1f;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slides {
+            flex: 1;
+            position: relative;
+            padding: 2vh 4vw;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 10, 31, 0.94);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1400px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        /* Titles that scale perfectly */
+        h1.glow,
+        h2.glow {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            text-align: center;
+            font-size: clamp(2.8rem, 8vw, 7rem);
+            line-height: 1.1;
+            margin: 0 0 1.5rem;
+            background: linear-gradient(90deg, #00d4ff, #ff6ec4, #ffb800);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Code blocks - perfect fit, no scroll */
+        pre {
+            background: #111;
+            color: #0ff;
+            padding: 1.8rem;
+            border-radius: 16px;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            font-size: clamp(1.3rem, 3.2vw, 2.8rem);
+            line-height: 1.5;
+            width: 100%;
+            max-width: 1100px;
+            margin: 1.5rem 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+
+        /* Grid for rendering methods */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            width: 100%;
+            max-width: 1300px;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: rgba(40, 20, 120, 0.5);
+            padding: 1.8rem;
+            border-radius: 14px;
+            border: 2px solid #00d4ff;
+            text-align: center;
+            font-size: clamp(1.4rem, 3vw, 2.4rem);
+        }
+
+        /* Progress & hint */
+        .progress {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #00d4ff, #ff6ec4);
+            transition: width 0.4s;
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            font-size: 1.4rem;
+            opacity: 0.7;
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="slides">
+
+            <!-- 1 -->
+            <section class="slide active">
+                <div class="content">
+                    <h1 class="glow">Next.js</h1>
+                </div>
+            </section>
+
+            <!-- 2 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">React vs Next.js</h2>
+                    <pre>
+React      → Just a UI library
+Next.js    → Full React framework
+
+Next.js gives you:
+• File-based routing
+• 4 smart rendering methods
+• Built-in SEO & image optimization
+• API routes in the same project
+        </pre>
+                </div>
+            </section>
+
+            <!-- 3 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">Create Your App</h2>
+                    <pre style="font-size:4.5rem;padding:3rem;">
+npx create-next-app@latest my-app
+        </pre>
+                </div>
+            </section>
+
+            <!-- 4 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">File Structure</h2>
+                    <pre style="font-size:2.3rem;">
+my-app/
+├── app/
+│   ├── layout.js     ← Shared layout
+│   ├── page.js       ← Home page (/)
+│   └── globals.css
+├── public/           ← Images & static files
+└── next.config.js
+        </pre>
+                </div>
+            </section>
+
+            <!-- 5 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">4 Rendering Methods</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <strong style="color:#00ffaa;font-size:2.6rem;">Static (SSG)</strong><br><br>
+                            Built once at deploy<br>
+                            Fastest possible<br>
+                            Blogs, marketing sites
+                        </div>
+                        <div class="card">
+                            <strong style="color:#ff6ec4;font-size:2.6rem;">Server (SSR)</strong><br><br>
+                            Runs on every request<br>
+                            Always fresh data<br>
+                            User dashboards
+                        </div>
+                        <div class="card">
+                            <strong style="color:#ffb800;font-size:2.6rem;">Client (CSR)</strong><br><br>
+                            Runs in browser<br>
+                            Interactive components<br>
+                            Use "use client"
+                        </div>
+                        <div class="card">
+                            <strong style="color:#00d4ff;font-size:2.6rem;">ISR</strong><br><br>
+                            Static + auto-refresh<br>
+                            Best of both worlds<br>
+                            Revalidate every X seconds
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">File = Route</h2>
+                    <pre style="font-size:3rem;">
+app/page.js         →  /
+app/about/page.js   →  /about
+app/blog/[id]/page.js →  /blog/123
+        </pre>
+                </div>
+            </section>
+
+            <!-- 7 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">Layouts</h2>
+                    <pre>
+// app/layout.js
+export default function Layout({ children }) {
+  return (
+    &lt;html&gt;&lt;body&gt;
+      &lt;header&gt;My Site&lt;/header&gt;
+      {children}
+      &lt;footer&gt;© 2025&lt;/footer&gt;
+    &lt;/body&gt;&lt;/html&gt;
+  )
+}
+        </pre>
+                </div>
+            </section>
+
+            <!-- 8 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">No Express Needed!</h2>
+                    <pre style="font-size:3rem;">
+app/api/hello/route.js
+
+export function GET() {
+  return Response.json({ hello: "world" })
+}
+        </pre>
+                    <p style="font-size:3.8rem;margin-top:2rem;">Your API = one file</p>
+                </div>
+            </section>
+
+            <!-- 9 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">Next/Image</h2>
+                    <pre style="font-size:3rem;">
+import Image from 'next/image'
+
+&lt;Image src="/photo.jpg" 
+       width={800} height={600} 
+       alt="Photo" /&gt;
+        </pre>
+                </div>
+            </section>
+
+            <!-- 10 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">SEO Built-in</h2>
+                    <pre>
+export function generateMetadata() {
+  return { title: "My Page" }
+}
+        </pre>
+                </div>
+            </section>
+
+            <!-- 11 -->
+            <section class="slide">
+                <div class="content">
+                    <h2 class="glow">Start Now</h2>
+                    <pre style="font-size:5.5rem;padding:4rem;">
+npx create-next-app@latest
+        </pre>
+                </div>
+            </section>
+
+            <!-- 12 -->
+            <section class="slide">
+                <div class="content">
+                    <h1 class="glow">Thank You!</h1>
+
+                    <p style="font-size:2.5rem;opacity:0.8;">Made with love by The Digital Hub • 2025</p>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+        <div class="hint">Click or ← → • <span id="count">1 / 12</span></div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let current = 0;
+        function go(n) {
+            slides.forEach((s, i) => s.classList.toggle('active', i === n));
+            current = (n + slides.length) % slides.length;
+            document.getElementById('bar').style.width = (current / (slides.length - 1) * 100) + '%';
+            document.getElementById('count').textContent = (current + 1) + ' / ' + slides.length;
+        }
+        document.addEventListener('click', () => go(current + 1));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') go(current + 1);
+            if (e.key === 'ArrowLeft') go(current - 1);
+        });
+        go(0);
+    </script>
+
+</body>
+
+</html>
